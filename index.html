@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Slider RTL Fixed</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Slick CSS -->
+
+  <style>
+    h1.text {
+      text-align: center;
+      font-size: 50px;
+      line-height: 1.5;
+      margin: 0 auto;
+      max-width: 900px;
+    }
+
+    .line {
+      display: block;
+      overflow: hidden;
+    }
+
+    .word {
+      display: inline-block;
+      transform: translateY(100%);
+      /* opacity: 0; */
+      will-change: transform, opacity;
+    }
+
+
+
+    h1>span {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: slideUpFade 0.8s ease-out forwards;
+    }
+
+    h1>span:nth-child(1) {
+      animation-delay: 0.9s;
+    }
+
+    h1>span:nth-child(2) {
+      animation-delay: 1.3s;
+    }
+
+    @keyframes slideUpFade {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+
+  <h1>
+    <span style="display: block;"><span
+        style="translate: none; rotate: none; scale: none; transform: translate3d(0px, 0px, 0px) rotate(0.001deg);"><strong>On
+          Target</strong> to</span></span>
+
+    <span><span
+        style="translate: none; rotate: none; scale: none; transform: translate3d(0px, 0px, 0px) rotate(0.001deg);">
+        Outsmart Cancer
+      </span></span>
+  </h1>
+
+
+  <h1 class="text">
+    <div class="line">
+      <div class="word">Our</div>
+      <div class="word">mission</div>
+      <div class="word">is</div>
+      <div class="word">to</div>
+      <div class="word">revolutionize</div>
+    </div>
+    <div class="line">
+      <div class="word">treatment</div>
+      <div class="word">for</div>
+      <div class="word">patients</div>
+      <div class="word">with</div>
+    </div>
+    <div class="line">
+      <div class="word">RAS-addicted</div>
+      <div class="word">cancers</div>
+      <div class="word">through</div>
+    </div>
+    <div class="line">
+      <div class="word">the</div>
+      <div class="word">discovery,</div>
+      <div class="word">development</div>
+      <div class="word">and</div>
+    </div>
+    <div class="line">
+      <div class="word">delivery</div>
+      <div class="word">of</div>
+      <div class="word">innovative,</div>
+      <div class="word">targeted</div>
+    </div>
+    <div class="line">
+      <div class="word">medicines.</div>
+    </div>
+  </h1>
+
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <!-- Slick JS -->
+
+  <script>
+
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    gsap.utils.toArray(".line").forEach((line) => {
+      const words = gsap.utils.toArray(line.querySelectorAll(".word"));
+
+      gsap.timeline({
+        scrollTrigger: {
+          trigger: line,
+          start: "top 90%",      // line viewport में आते ही शुरू
+          end: "bottom 50%",     // पूरी line खत्म होने तक scroll space
+          scrub: true,           // scroll progress के साथ tie
+          markers: false
+        }
+      }).fromTo(words,
+        { y: "100%" },
+        {
+          y: "0%",
+          ease: "power2.out",    // softer easing
+          duration: 1.5,         // ⏳ हर word का transition slow
+          stagger: { each: 0.3, from: "start" } // ⏳ words के बीच ज्यादा gap
+        }
+      );
+    });
+
+
+
+
+  </script>
+</body>
+
+</html>
